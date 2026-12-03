@@ -1,35 +1,29 @@
-// Neutral starter content. Replace with the owner's real details or a template's fictitious brief.
-export interface Business {
-  /** Public display name; also update site.config.json's name when renaming. */
-  name: string;
-  /** Short headline for the home page. */
-  tagline: string;
-  /** Plain-text introduction used by the page and fallback metadata. */
-  introduction: string;
-  /** Public contact address, never a private notification destination. */
-  email: string;
-  /** Public number; blank hides it. */
-  phone: string;
-  /** Contact copy; the hosted form supports name, email and message only. */
-  enquiries: {
-    /** Contact page heading. */
-    title: string;
-    /** No booking, payment or delivery promises. */
-    introduction: string;
-    /** Suggestions for the message, not additional form inputs. */
-    usefulToInclude: string[];
-  };
-}
+import { parseOpeningHours } from '../lib/hours.ts';
 
-export const business: Business = {
-  name: 'Jamstacks starter',
-  tagline: 'A foundation for your next website.',
-  introduction: 'Replace this neutral content with the business story, services and details that matter to its visitors.',
-  email: 'hello@example.com',
-  phone: '',
-  enquiries: {
-    title: 'Get in touch',
-    introduction: 'Send a question or enquiry. Arrangements are confirmed only when the business replies.',
-    usefulToInclude: ['What you would like to discuss', 'Any relevant dates or details'],
-  },
+export const headline: string = "Cut to order from the counter, arranged for the table.";
+export const introduction: string = "Artisan British and European cheeses, slow-cured charcuterie, rotating weekly specials, and made-to-order grazing platters.";
+export const publicEmail: string = "counter@finchandrind.example";
+export const publicPhone: string = "0117 496 0418";
+export const mapAddress: string = "14 Corn Street, Bristol, BS1 1HQ, GB";
+export const openingSchedule: string = "Tu-Fr 09:00–18:00; Sa 08:30–17:30; Su 10:00–15:00";
+
+/** Blank phone, address or schedule values omit those details. */
+export const business = {
+  email: publicEmail,
+  phone: publicPhone,
+  address: mapAddress,
+  hours: parseOpeningHours(openingSchedule),
 };
+
+/** Shared location and policy copy, displayed wherever it applies. */
+export const counterVisit = {
+  heading: 'Find the counter',
+  landmark: "We’re a minute’s walk from St Nicholas Market.",
+  mapTitle: 'Map showing the delicatessen',
+  directions: 'Get directions',
+  hours: 'Opening hours',
+  closed: 'Closed',
+};
+
+export const enquiryNotice = 'Platter requests are enquiries. We confirm arrangements only when the counter team replies. No orders, bookings or payments are confirmed online.';
+export const allergenNotice = 'We prepare food on shared boards and use shared utensils. Cross-contact with allergens is possible. Please tell us about any food allergies and ask about ingredients before ordering.';

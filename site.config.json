@@ -1,9 +1,10 @@
 {
-  "name": "Jamstacks starter",
-  "description": "A neutral Next.js foundation for Jamstacks websites.",
-  "domain": "",
+  "name": "Finch & Rind Delicatessen",
+  "description": "Artisan cheeses, slow-cured meats, weekly counter specials, and made-to-order grazing platters from a neighbourhood delicatessen.",
+  "domain": "next-deli-rustic.jamstacks.net",
   "jamstacks": {
     "siteId": "",
     "cdnUrl": "https://cdn.jamstacks.net"
-  }
+  },
+  "timeZone": "Europe/London"
 }

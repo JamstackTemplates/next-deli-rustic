@@ -7,20 +7,17 @@ Do not push, change remote settings or deploy without instructions. Replace samp
 owner's real details. This is a self-contained static website; it does not require the starter or portal
 repository at runtime. See README.md for local preview and publishing steps.
 
-## Building a new website
-
-When asked to `Implement plan/PLAN.md`, read the brief there and the shared build requirements in
-`plan/PROMPT_TEMPLATE.md`, then implement the site in the current checkout. The `plan/` folder is
-for initial creation and can be deleted after review. Keep it out of website code and public assets.
-The `.claude/skills/` folder holds `write-plan` (drafts `plan/PLAN.md`) and `cleanup-plan` (removes
-`plan/` and `.claude/skills/` after review). Like `plan/`, it is for initial creation only.
-
 ## Structure and content
 
-`content/business.ts` holds the starter's shared business details and sample copy. When building a
-site, write page-specific copy directly in the route's `app/**/page.tsx` as JSX children of named React
-components. Put headings, calls to action, labels and captions in page order. Backing components
-own the semantic markup, Tailwind styles, accessibility and behavior.
+The business name, description and time zone live in `site.config.json`. The portal setup binds those
+properties and the headline, introduction, email, phone, map address and opening schedule literals in
+`content/business.ts`. The visible address lives in `components/deli-details.tsx` and the visit ledger
+derives its hours from the schedule. Refresh the source review hashes in `jamstacks/setup.json` and
+`jamstacks/config.json` when editing bindable template defaults.
+`content/counter.ts` owns cuts, `content/platters.ts` owns boards and cut references, `content/specials.ts`
+owns the rotating chalkboard, deliveries and pairings, and `content/labels.ts` owns shared labels.
+Write page-specific copy in the route's `app/**/page.tsx` in page order. Components own the semantic
+markup, styles and behavior.
 
 Write visible copy verbatim. The Jamstacks editor finds the source of text clicked in the live preview
 by searching for that text, so every word a visitor reads must appear literally in one place, as JSX
@@ -32,8 +29,7 @@ the surrounding words as their own literal. Don't add `id` or `data-*` attribute
 ids are for anchors and accessibility only. Keep typed data in `content/`
 for values the site reads programmatically, including contact details and structured collections.
 Document fields and validate IDs, required
-fields, prices, availability and references with item-specific failures. Rename in content and
-site.config.json. Keep the provisioner's config shape: name, description, domain, optional timeZone,
+fields, prices, availability and references with item-specific failures. Rename in `site.config.json`. Keep the provisioner's config shape: name, description, domain, optional timeZone,
 jamstacks.siteId/cdnUrl and optional provisioningId. Business data never goes there. Reuse the design's
 illustrations and palette rather than adding unrelated assets.
 
@@ -42,7 +38,7 @@ illustrations and palette rather than adding unrelated assets.
 Use utilities in components. `app/tailwind.input.css` owns tokens, theme mappings, base styles, small
 shared components and illustration/state rules. Only the template palette exists. Add colour tokens
 in light, media-dark and explicit-dark blocks and map them through @theme inline. Prefer tokens over
-repeated dark: utilities. Restyle the neutral header, footer and PageHead to suit the business.
+repeated dark: utilities. Use `components/engraving.tsx` for the woodcut artwork and keep artwork free of business-specific text.
 Keep semantic headings, keyboard focus, sufficient contrast, a skip link, reduced motion and print styles.
 Map --jamstacks-* and toggle variables; primary fill must support white button text in both modes.
 

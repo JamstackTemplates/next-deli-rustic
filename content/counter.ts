@@ -1,0 +1,281 @@
+export const cheeseCategories = {
+  soft: 'Soft',
+  'washed-rind': 'Washed-rind',
+  'hard-aged': 'Hard & Aged',
+  blue: 'Blue',
+};
+
+export const cureStyles = {
+  'air-dried': 'Air-dried',
+  salami: 'Salami',
+  smoked: 'Smoked',
+};
+
+/** IDs are stable anchors and platter references. Availability is the current hand-edited counter state. */
+interface Cut {
+  id: string;
+  name: string;
+  origin: string;
+  pricePer100gGbp: number;
+  tastingNote: string;
+  pairing: string;
+  allergens: readonly string[];
+  available: boolean;
+  featured: boolean;
+}
+
+export interface Cheese extends Cut {
+  category: keyof typeof cheeseCategories;
+  milk: 'Cow' | 'Sheep' | 'Goat';
+  pasteurised: boolean;
+  aged: string;
+  vegetarian: boolean;
+}
+
+export interface CuredMeat extends Cut {
+  style: keyof typeof cureStyles;
+  meat: 'Pork' | 'Beef' | 'Venison';
+  cureDuration: string;
+  sliceStyle: string;
+}
+
+export const cheeses: readonly Cheese[] = [
+  {
+    id: "westcombe-clothbound-cheddar",
+    name: "Westcombe Clothbound Cheddar",
+    category: "hard-aged",
+    milk: "Cow",
+    pasteurised: false,
+    origin: "Somerset",
+    aged: "14 months",
+    pricePer100gGbp: 4.4,
+    tastingNote: "Deep hazelnut warmth and citrus crunch.",
+    pairing: "spiced apple chutney.",
+    vegetarian: false,
+    allergens: ["Milk"],
+    available: true,
+    featured: true,
+  },
+  {
+    id: "st-jude-soft-curd",
+    name: "St Jude",
+    category: "soft",
+    milk: "Cow",
+    pasteurised: false,
+    origin: "Suffolk",
+    aged: "3 weeks",
+    pricePer100gGbp: 5.8,
+    tastingNote: "Wrinkled bloomy rind with buttery, lemony curd.",
+    pairing: "seeded rye crackers.",
+    vegetarian: false,
+    allergens: ["Milk"],
+    available: true,
+    featured: true,
+  },
+  {
+    id: "rollright-spruce-rind",
+    name: "Rollright",
+    category: "washed-rind",
+    milk: "Cow",
+    pasteurised: true,
+    origin: "Gloucestershire",
+    aged: "6 weeks",
+    pricePer100gGbp: 5.4,
+    tastingNote: "Spruce-wrapped, spoonable, and savoury with pine notes.",
+    pairing: "crusty sourdough.",
+    vegetarian: false,
+    allergens: ["Milk"],
+    available: true,
+    featured: false,
+  },
+  {
+    id: "colston-bassett-stilton",
+    name: "Colston Bassett Stilton",
+    category: "blue",
+    milk: "Cow",
+    pasteurised: true,
+    origin: "Nottinghamshire",
+    aged: "12 weeks",
+    pricePer100gGbp: 4.2,
+    tastingNote: "Velvety paste with mellow blue spice and long mineral finish.",
+    pairing: "quince membrillo.",
+    vegetarian: false,
+    allergens: ["Milk"],
+    available: true,
+    featured: false,
+  },
+  {
+    id: "sinodun-hill-ash-goat",
+    name: "Sinodun Hill",
+    category: "soft",
+    milk: "Goat",
+    pasteurised: false,
+    origin: "Oxfordshire",
+    aged: "3 weeks",
+    pricePer100gGbp: 6.2,
+    tastingNote: "Delicate pyramid with fresh yogurt acidity and clean finish.",
+    pairing: "comb honey.",
+    vegetarian: true,
+    allergens: ["Milk"],
+    available: true,
+    featured: false,
+  },
+  {
+    id: "comte-marcel-petite-24",
+    name: "Comté Réserve 24-Month",
+    category: "hard-aged",
+    milk: "Cow",
+    pasteurised: false,
+    origin: "Jura, France",
+    aged: "24 months",
+    pricePer100gGbp: 5.6,
+    tastingNote: "Browned butter, toasted almond, and fine tyrosine crystals.",
+    pairing: "dry orchard cider.",
+    vegetarian: false,
+    allergens: ["Milk"],
+    available: true,
+    featured: false,
+  },
+  {
+    id: "wigmore-ewe-brie",
+    name: "Wigmore",
+    category: "soft",
+    milk: "Sheep",
+    pasteurised: true,
+    origin: "Berkshire",
+    aged: "6 weeks",
+    pricePer100gGbp: 5.9,
+    tastingNote: "Supple ewe's milk wheel with sweet meadow creaminess.",
+    pairing: "damson chutney.",
+    vegetarian: true,
+    allergens: ["Milk"],
+    available: true,
+    featured: false,
+  },
+  {
+    id: "cashel-blue-irish",
+    name: "Cashel Blue",
+    category: "blue",
+    milk: "Cow",
+    pasteurised: true,
+    origin: "Tipperary, Ireland",
+    aged: "10 weeks",
+    pricePer100gGbp: 4.5,
+    tastingNote: "Creamy, gently tangy pasture-fed blue.",
+    pairing: "roasted orchard pears.",
+    vegetarian: true,
+    allergens: ["Milk"],
+    available: true,
+    featured: false,
+  },
+  {
+    id: "ogleshield-alpine-wash",
+    name: "Ogleshield",
+    category: "washed-rind",
+    milk: "Cow",
+    pasteurised: false,
+    origin: "Somerset",
+    aged: "4 months",
+    pricePer100gGbp: 4.9,
+    tastingNote: "Pliant Jersey-milk mountain style ideal for melting. Resting in the cellar until Friday.",
+    pairing: "cornichons.",
+    vegetarian: false,
+    allergens: ["Milk"],
+    available: false,
+    featured: false,
+  },
+];
+
+export const curedMeats: readonly CuredMeat[] = [
+  {
+    id: "coppa-fennel-cured",
+    name: "Fennel-Rubbed Coppa",
+    style: "air-dried",
+    meat: "Pork",
+    origin: "Gloucestershire",
+    cureDuration: "4 months",
+    sliceStyle: "Paper-thin",
+    pricePer100gGbp: 6.8,
+    tastingNote: "Marbled collar cured with cracked black pepper and fennel seed.",
+    pairing: "gordal olives.",
+    allergens: [],
+    available: true,
+    featured: true,
+  },
+  {
+    id: "finocchiona-wild-fennel-salami",
+    name: "Finocchiona Salami",
+    style: "salami",
+    meat: "Pork",
+    origin: "Tuscany, Italy",
+    cureDuration: "3 months",
+    sliceStyle: "Medium slice",
+    pricePer100gGbp: 5.9,
+    tastingNote: "Coarse-cut Tuscan salami scented with wild fennel pollen.",
+    pairing: "young clothbound cheddar.",
+    allergens: ["Sulphites"],
+    available: true,
+    featured: true,
+  },
+  {
+    id: "venison-bresaola-juniper",
+    name: "Juniper Venison Bresaola",
+    style: "air-dried",
+    meat: "Venison",
+    origin: "Dorset",
+    cureDuration: "10 weeks",
+    sliceStyle: "Paper-thin",
+    pricePer100gGbp: 7.9,
+    tastingNote: "Lean, ruby-dark fillet cured with juniper berry and thyme.",
+    pairing: "pickled walnuts.",
+    allergens: [],
+    available: true,
+    featured: false,
+  },
+  {
+    id: "jamon-serrano-gran-reserva",
+    name: "Jamón Serrano Gran Reserva",
+    style: "air-dried",
+    meat: "Pork",
+    origin: "Teruel, Spain",
+    cureDuration: "18 months",
+    sliceStyle: "Hand-carved",
+    pricePer100gGbp: 7.4,
+    tastingNote: "Sweet, nutty mountain-cured ham with delicate fat.",
+    pairing: "quince membrillo.",
+    allergens: [],
+    available: true,
+    featured: false,
+  },
+  {
+    id: "nduja-calabrian-spread",
+    name: "Calabrian 'Nduja",
+    style: "smoked",
+    meat: "Pork",
+    origin: "Calabria, Italy",
+    cureDuration: "6 weeks",
+    sliceStyle: "Spreadable",
+    pricePer100gGbp: 4.8,
+    tastingNote: "Fiery, smoky spreadable salami rich in Calabrian chilli.",
+    pairing: "warm focaccia.",
+    allergens: [],
+    available: true,
+    featured: false,
+  },
+  {
+    id: "chorizo-smoked-rioja",
+    name: "Oak-Smoked Rioja Chorizo",
+    style: "smoked",
+    meat: "Pork",
+    origin: "La Rioja, Spain",
+    cureDuration: "8 weeks",
+    sliceStyle: "Thick coin",
+    pricePer100gGbp: 5.2,
+    tastingNote: "Deep pimentón warmth and gentle oak smoke. Back with Wednesday’s delivery.",
+    pairing: "aged Comté.",
+    allergens: [],
+    available: false,
+    featured: false,
+  },
+];
+

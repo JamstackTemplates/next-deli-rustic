@@ -1,0 +1,22 @@
+{
+  "templateId": "next-deli-rustic",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "fullPage": false,
+  "captures": [
+    {
+      "mode": "light",
+      "sha256": "9daa7baf7f7a568d6a1feb5743630cabbaca5f8536e5b252e0723fa0e7e97d90",
+      "file": "jamstacks/home-light.jpg",
+      "bytes": 181673
+    },
+    {
+      "mode": "dark",
+      "sha256": "c47f7ed21f903e6285ae5cc6df9539c4628d7352e64e5c463b5a6c2b344ca70a",
+      "file": "jamstacks/home-dark.jpg",
+      "bytes": 233202
+    }
+  ]
+}

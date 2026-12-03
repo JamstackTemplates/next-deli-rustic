@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { emailCopy } from '../content/labels';
 
 /** Progressive enhancement: the mailto link always works; the copy button appears only with JavaScript. */
 export function CopyEmail({ email }: { email: string }) {
@@ -29,10 +30,10 @@ export function CopyEmail({ email }: { email: string }) {
   return (
     <>
       <button type="button" className="button button-quiet" onClick={copy}>
-        Copy address
+        {emailCopy.action}
       </button>
       <span className="copy-status text-[.9375rem] text-muted" role="status" aria-live="polite">
-        {state === 'copied' ? 'Copied to clipboard.' : state === 'failed' ? 'Couldn’t copy — select the address instead.' : ''}
+        {state === 'copied' ? emailCopy.copied : state === 'failed' ? emailCopy.failed : ''}
       </span>
     </>
   );

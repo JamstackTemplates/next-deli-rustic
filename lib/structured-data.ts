@@ -1,13 +1,20 @@
 import { business } from '../content/business.ts';
 import { absoluteUrl } from './paths.ts';
+import { site } from './site.ts';
 
-/** Replace Organization with the appropriate business schema when designing a template. */
 export function businessStructuredData() {
   const url = absoluteUrl('/');
+  const openingHoursSpecification = business.hours.flatMap(({ day, opens, closes }) => opens && closes ? [{
+    '@type': 'OpeningHoursSpecification', dayOfWeek: `https://schema.org/${day}`, opens, closes,
+  }] : []);
   return {
-    '@context': 'https://schema.org', '@type': 'Organization',
-    name: business.name, description: business.introduction, email: business.email,
-    ...(business.phone ? { telephone: business.phone } : {}), ...(url ? { url } : {}),
+    '@context': 'https://schema.org', '@type': 'FoodEstablishment',
+    name: site.name, description: site.description, email: business.email,
+    servesCuisine: 'Delicatessen', priceRange: '££',
+    ...(business.address ? { address: { '@type': 'PostalAddress', streetAddress: business.address } } : {}),
+    ...(business.phone ? { telephone: business.phone } : {}),
+    ...(openingHoursSpecification.length ? { openingHoursSpecification } : {}),
+    ...(url ? { url, image: `${url}og.png` } : {}),
   };
 }
 

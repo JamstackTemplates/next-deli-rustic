@@ -1,11 +1,12 @@
 "use client";
 import { useEffect, useState } from 'react';
 import { openingLabel, type OpeningHours } from '../lib/hours';
+import { siteLabels } from '../content/labels';
 import { site } from '../lib/site';
 
 /** Optional. Neutral static output; browser refreshes in the business zone every minute. */
 export function OpenBadge({ hours }: { hours: readonly OpeningHours[] }) {
-  const [label, setLabel] = useState('See opening hours');
+  const [label, setLabel] = useState(siteLabels.seeHours);
   useEffect(() => {
     const update = () => setLabel(openingLabel(hours, site.timeZone));
     update();

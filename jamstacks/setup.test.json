@@ -1,0 +1,28 @@
+{
+  "domain": "berard-and-vale.example",
+  "values": {
+    "name": "Bérard & Vale Delicatessen",
+    "description": "A Montréal deli stocking farmhouse cheeses and house pâtés, with picnic provisions and cheese boards packed for your next gathering.",
+    "headline": "Bring home something rare. Share it with friends.",
+    "introduction": "Pick up Québec cheeses, house pâté & tangy preserves for supper, or ring ahead for a picnic hamper packed for the park.",
+    "email": "orders@berard-and-vale.example",
+    "phone": "+1 514 555 0136",
+    "address": {
+      "streetAddress": "26 Rue Roy",
+      "addressLocality": "Montréal",
+      "addressRegion": "QC",
+      "postalCode": "H2W 1L1",
+      "addressCountry": "CA"
+    },
+    "hours": {
+      "monday": "10:00–16:00",
+      "tuesday": "10:00–16:00",
+      "wednesday": "11:00–19:00",
+      "thursday": "",
+      "friday": "11:00–19:00",
+      "saturday": "",
+      "sunday": ""
+    },
+    "timeZone": "America/Toronto"
+  }
+}
